@@ -95,5 +95,9 @@ Or get the whole series at once with `pip install fromscratch-pystack`. To read 
 
 ## Let's Start!
 
-Head to [Tokenizer](concepts/tokenizer.md) to learn how text gets
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a working search
+engine in about 60 lines of plain Python.
+
+Or head to [Tokenizer](concepts/tokenizer.md) to learn how text gets
 broken into searchable pieces.
