@@ -1,6 +1,8 @@
 # PySearch
 
-**An educational full-text search engine built from scratch in Python.**
+Build your own search engine in Python: an inverted index, TF-IDF ranking and AND, OR and NOT queries.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 ## The Librarian Who Read Every Book
 
@@ -45,7 +47,7 @@ results = engine.search("python OR java")    # documents with either
 results = engine.search("python NOT java")   # python, but never java
 ```
 
-### Using the Tokenizer Directly
+### Using the Tokeniser Directly
 
 ```python
 from pysearch.tokenizer import tokenize, simple_stem
@@ -75,7 +77,7 @@ print(sorted(index.search_or(["cat", "dog"])))   # ['doc1', 'doc2', 'doc3']
 
 ## Features
 
-- **Tokenizer** -- Split text into searchable words, remove stop words, and
+- **Tokeniser** -- Split text into searchable words, remove stop words, and
   apply simple stemming
 - **Inverted Index** -- Map every word to the documents that contain it for
   instant lookups

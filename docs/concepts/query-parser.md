@@ -1,3 +1,8 @@
+---
+title: "How a search engine reads your question"
+description: "How PySearch's query parser turns a search like cat AND NOT dog into a tree of AND, OR and NOT that the index can answer."
+---
+
 # Query Parser
 
 ## Understanding Your Question
@@ -73,9 +78,9 @@ print(parse_query("cat NOT dog"))
 - Query words lose punctuation and stop words, just like document words.
 - Dangling operators and stop-word-only queries raise `QueryParseError`.
 
-## What's Next?
+## What's Next
 
-You've learned every piece of a search engine! Tokenization, the
+You've learned every piece of a search engine! Tokenisation, the
 inverted index, TF-IDF ranking, and query parsing. Big search engines
 build on these same basic ideas, with many extra tricks on top.
 

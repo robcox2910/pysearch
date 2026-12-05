@@ -1,6 +1,6 @@
 ---
 title: "Build your own search engine in Python, step by step"
-description: "A hands-on tutorial: build a working search engine in about 60 lines of plain Python, with a tokenizer, an inverted index and TF-IDF ranking."
+description: "A hands-on tutorial: build a working search engine in about 60 lines of plain Python, with a tokeniser, an inverted index and TF-IDF ranking."
 ---
 
 # Build your own search engine, step by step
@@ -112,6 +112,7 @@ every page scores 0, and a rare word scores high.
 
 Add this method to `SearchEngine`:
 
+<!-- fmt:off -->
 ```python
     def score(self, word, doc_id):
         """How well does this one word match this document? TF times IDF."""
@@ -122,6 +123,7 @@ Add this method to `SearchEngine`:
         idf = math.log(len(self.documents) / len(postings))
         return tf * idf
 ```
+<!-- fmt:on -->
 
 "dinosaur" is on 2 of the 5 pages, so its IDF is `log(5 / 2)`, about
 0.916. The fossils page mentions it twice, so it scores about 1.833, and
@@ -134,6 +136,7 @@ same way as the pages, keep only the pages that contain *every* word,
 add up each page's scores, and sort so the best comes first. Add it to
 `SearchEngine` too:
 
+<!-- fmt:off -->
 ```python
     def search(self, query):
         """Find documents containing every query word, best match first."""
@@ -146,6 +149,7 @@ add up each page's scores, and sort so the best comes first. Add it to
         results = [(doc_id, sum(self.score(w, doc_id) for w in words)) for doc_id in matches]
         return sorted(results, key=lambda pair: (-pair[1], pair[0]))
 ```
+<!-- fmt:on -->
 
 `&=` keeps only the pages that are in both sets, which is how "dinosaur
 bones" finds pages with dinosaurs *and* bones. Sorting by `-score` puts
@@ -243,7 +247,7 @@ though it says "dinosaurs". Your engine thinks "dinosaur" and
 upgrades, and PySearch shows one way to do each:
 
 - Match "dinosaurs" to "dinosaur". Trim words to their root before
-  filing them, called *stemming*. See [the tokenizer](concepts/tokenizer.md).
+  filing them, called *stemming*. See [the tokeniser](concepts/tokenizer.md).
 - Search with OR and NOT. Turn the question into a little tree
   instead of a list of words. See [the query parser](concepts/query-parser.md).
 - Remember the library between runs. Save the pages to a JSON file

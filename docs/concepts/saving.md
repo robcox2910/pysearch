@@ -1,3 +1,8 @@
+---
+title: "Saving a search index to disk"
+description: "How PySearch saves its library of documents to a file and loads it back, and why it saves the books rather than the index."
+---
+
 # Saving Your Index
 
 ## The Librarian's Notebook
@@ -46,7 +51,7 @@ If the file is missing, isn't text at all, isn't valid JSON, or isn't a saved se
 `load_engine` raises a `PersistenceError` that names the file. It never
 quietly hands back an empty library.
 
-## Next Up
+## What's Next
 
 Want to see how we check all of this works, for any library and any
 question? Head to [Property Testing](../property-testing.md).

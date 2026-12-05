@@ -1,16 +1,21 @@
-# Tokenizer
+---
+title: "How a search engine cuts text into words"
+description: "How a tokeniser splits text into words, lowercases them, drops stop words and trims each word to its stem, with working Python code."
+---
+
+# Tokeniser
 
 ## Cutting Sentences into Word Cards
 
 Imagine you have a sentence on a long strip of paper. You take
 scissors and cut it into individual word cards. Then you lowercase
-each card and throw away punctuation. That's **tokenization**.
+each card and throw away punctuation. That's **tokenisation**.
 
 ```
 "The Quick, Brown Fox!" → ["the", "quick", "brown", "fox"]
 ```
 
-The real tokenizer goes two steps further (stop words and stemming,
+The real tokeniser goes two steps further (stop words and stemming,
 both explained below). Here it is on the same sentence:
 
 ```python
@@ -23,10 +28,10 @@ print(tokenize("Foxes played and played in the berries"))
 # ['fox', 'play', 'play', 'berry']
 ```
 
-## Why Tokenize?
+## Why Tokenise?
 
-Without tokenization, searching for "fox" wouldn't match "Fox" or
-"fox!" -- they'd be different strings. Tokenization normalizes
+Without tokenisation, searching for "fox" wouldn't match "Fox" or
+"fox!" -- they'd be different strings. Tokenisation normalises
 everything so matches work naturally.
 
 ## Stop Words
@@ -60,7 +65,7 @@ dictionary. Trying one is a good exercise!
 - Stop words are filtered out.
 - Basic stemming works (played → play).
 
-## Next Up
+## What's Next
 
 Now that we have word cards, let's build the lookup table.
 Head to [Inverted Index](inverted-index.md).
