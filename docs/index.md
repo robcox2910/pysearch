@@ -87,11 +87,14 @@ a high score. Common words like "the" get a low score.
 
 ## Install
 
+PySearch needs Python 3.14 or newer. Install it with pip, the tool that
+comes with Python for adding packages:
+
 ```bash
 pip install fromscratch-pysearch
 ```
 
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pysearch).
+Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pysearch). The project uses [uv](https://docs.astral.sh/uv/getting-started/installation/) to run its tests, so install that first, then run `uv sync --all-extras` and `uv run pytest` inside the folder.
 
 ## Let's Start!
 

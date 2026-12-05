@@ -60,7 +60,7 @@ def libraries() -> st.SearchStrategy[dict[str, Book]]:
 
 
 def questions() -> st.SearchStrategy[list[str]]:
-    """Make a question as a list of pieces: words, with AND or OR (or nothing) between them."""
+    """Make a question as a list of pieces: words, with AND, OR or NOT (or nothing) between them."""
     joins = st.sampled_from(JOINS)
     rest = st.lists(st.tuples(joins, st.sampled_from(SEARCH_WORDS)), max_size=4)
     return st.tuples(st.sampled_from(SEARCH_WORDS), rest).map(lay_out_question)
@@ -91,7 +91,7 @@ Line by line:
   where words share roots on purpose (`cat`, `cats`, `Cat`; `berry`,
   `berries`), plus stop words like `the` that must be ignored.
 - **`questions()`** makes a first word, then up to four more, each with
-  one of the `JOINS` in front: `AND`, `OR` (in either case) or nothing.
+  one of the `JOINS` in front: `AND`, `OR`, `NOT` (in either case) or nothing.
   `lay_out_question` flattens that into a list such as
   `['cats', 'OR', 'dog', 'fox']`.
 - **`@given(...)`** tells Hypothesis to run the test many times (100 in
@@ -100,7 +100,7 @@ Line by line:
   and adds every book.
 - **`brute_force_search`** (in `tests/brute_force.py`) is the inspector
   reading every book. She has no index. For each question word she
-  opens every book and counts; she reads `AND` and `OR`
+  opens every book and counts; she reads `AND`, `OR` and `NOT`
   [left to right](concepts/query-parser.md) herself; she works out each
   [TF-IDF](concepts/tfidf.md) score from those counts, and sorts best
   first, with equal scores in order of id.
@@ -111,7 +111,7 @@ Notice what the test *doesn't* say. It never says "the answer to `cats`
 is book 1". It doesn't need to know any answers. It only needs a slow
 way of working them out that is obviously right.
 
-PySearch has five more properties:
+PySearch has six more properties:
 
 | Rule | Test |
 |---|---|
@@ -230,8 +230,8 @@ mean AND". Find that line, near the bottom of the loop, and swap it for
         pass  # was: pending_operator = "AND"
 ```
 
-Now `dog OR dog cat` means `dog OR dog OR cat`, when it should mean
-`(dog OR dog) AND cat`. Run the property tests:
+Now `cat OR cat dog` means `cat OR cat OR dog`, when it should mean
+`(cat OR cat) AND dog`. Run the property tests:
 
 ```bash
 uv run pytest tests/test_properties.py tests/test_model.py --no-cov
@@ -253,18 +253,18 @@ E
 E         Left contains one more item: ('', 0.0)
 E       Failing test case: test_search_finds_what_reading_every_book_finds(
 E           library={'': (['cat'], ' ')},
-E           question=['dog', 'OR', 'dog', 'cat'],
+E           question=['cat', 'OR', 'cat', 'dog'],
 E       )
 ```
 
 Look at how small that is. One book, with an empty id, that says just
-`cat`. One question: `dog OR dog cat`. No book mentions a dog, so
-`(dog OR dog) AND cat` finds nothing, and the inspector's answer is
-`[]`. But the engine read it as "dog, or dog, or cat" and handed back
+`cat`. One question: `cat OR cat dog`. No book mentions a dog, so
+`(cat OR cat) AND dog` finds nothing, and the inspector's answer is
+`[]`. But the engine read it as "cat, or cat, or dog" and handed back
 the cat book. (Its score is `0.0` because a word that's in *every* book
 tells you nothing: log(1 / 1) is 0.)
 
-The model check catches it too, with a two-step story: add the book
+The model check catches it too, with a short story: add the book
 `cat`, then ask `cat OR cat dog`. The ordering property stays green:
 the wrong answer is still sorted nicely.
 
@@ -342,7 +342,7 @@ The `--no-cov` turns off the coverage check, which expects the *whole*
 test suite to run and would fail on two files.
 
 Run them the long way (2,000 random examples each, different every run)
-to hunt for rarer bugs. It takes about two minutes:
+to hunt for rarer bugs. It takes about a minute:
 
 ```bash
 uv run pytest tests/test_properties.py tests/test_model.py --no-cov --hypothesis-profile=thorough

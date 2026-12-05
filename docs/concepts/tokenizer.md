@@ -10,6 +10,19 @@ each card and throw away punctuation. That's **tokenization**.
 "The Quick, Brown Fox!" → ["the", "quick", "brown", "fox"]
 ```
 
+The real tokenizer goes two steps further (stop words and stemming,
+both explained below). Here it is on the same sentence:
+
+```python
+from pysearch.tokenizer import tokenize
+
+print(tokenize("The Quick, Brown Fox!"))
+# ['quick', 'brown', 'fox']
+
+print(tokenize("Foxes played and played in the berries"))
+# ['fox', 'play', 'play', 'berry']
+```
+
 ## Why Tokenize?
 
 Without tokenization, searching for "fox" wouldn't match "Fox" or

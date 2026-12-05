@@ -7,7 +7,8 @@ Everything she knew -- which words are in which books -- lives in her head
 (the computer's memory), and memory is wiped when the program stops.
 
 So before she leaves, she writes every book into a **notebook**: a JSON
-file on disk. Tomorrow she opens the notebook, files every book again, and
+file on disk. JSON (JavaScript Object Notation) is a plain-text way of
+writing down data, so you can open the file and read it yourself. Tomorrow she opens the notebook, files every book again, and
 answers every question exactly as she did yesterday.
 
 ```python
@@ -16,10 +17,11 @@ from pysearch.persistence import load_engine, save_engine
 
 engine = SearchEngine()
 engine.add("cats", "Cats purr and nap in the sun")
+engine.add("dogs", "Dogs bark and fetch sticks")
 save_engine(engine, "library.json")
 
 tomorrow = load_engine("library.json")
-tomorrow.search("purr")   # [("cats", ...)]
+print(tomorrow.search("purr"))  # [('cats', 0.6931471805599453)]
 ```
 
 ## Why Save the Books, Not the Index?
@@ -43,3 +45,8 @@ never half of each.
 If the file is missing, isn't text at all, isn't valid JSON, or isn't a saved search engine,
 `load_engine` raises a `PersistenceError` that names the file. It never
 quietly hands back an empty library.
+
+## Next Up
+
+Want to see how we check all of this works, for any library and any
+question? Head to [Property Testing](../property-testing.md).

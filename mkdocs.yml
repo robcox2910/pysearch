@@ -51,11 +51,11 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
+  - Tokenizer: concepts/tokenizer.md
   - Inverted Index: concepts/inverted-index.md
+  - TF-IDF: concepts/tfidf.md
   - Query Parser: concepts/query-parser.md
   - Saving Your Index: concepts/saving.md
-  - TF-IDF: concepts/tfidf.md
-  - Tokenizer: concepts/tokenizer.md
   - Property Testing: property-testing.md
   # series-nav:start
   - The series:

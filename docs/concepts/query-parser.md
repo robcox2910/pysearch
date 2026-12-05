@@ -54,14 +54,14 @@ without a word on both sides (`cats OR`), the parser says so with a
 ```python
 from pysearch.query import parse_query
 
-query = parse_query("dinosaur AND volcano")
-# AndQuery(left=TermQuery("dinosaur"), right=TermQuery("volcano"))
+print(parse_query("dinosaur AND volcano"))
+# AndQuery(left=TermQuery(term='dinosaur'), right=TermQuery(term='volcano'))
 
-query = parse_query("cat OR dog")
-# OrQuery(left=TermQuery("cat"), right=TermQuery("dog"))
+print(parse_query("cat OR dog"))
+# OrQuery(left=TermQuery(term='cat'), right=TermQuery(term='dog'))
 
-query = parse_query("cat NOT dog")
-# NotQuery(left=TermQuery("cat"), right=TermQuery("dog"))
+print(parse_query("cat NOT dog"))
+# NotQuery(left=TermQuery(term='cat'), right=TermQuery(term='dog'))
 ```
 
 ## What We Test
@@ -76,6 +76,8 @@ query = parse_query("cat NOT dog")
 ## What's Next?
 
 You've learned every piece of a search engine! Tokenization, the
-inverted index, TF-IDF ranking, and query parsing. These are the
-same concepts that power Google, Elasticsearch, and every search
-box you've ever used.
+inverted index, TF-IDF ranking, and query parsing. Big search engines
+build on these same basic ideas, with many extra tricks on top.
+
+One last thing: keeping your library when the program stops. Head to
+[Saving Your Index](saving.md).

@@ -36,6 +36,8 @@ engine.add("doc3", "Python and Java are both used for web development")
 results = engine.search("python")
 for doc_id, score in results:
     print(f"{doc_id}: {score:.4f}")
+# doc1: 0.4055
+# doc3: 0.4055
 
 # Boolean queries
 results = engine.search("python AND java")   # documents with both
@@ -51,9 +53,9 @@ from pysearch.tokenizer import tokenize, simple_stem
 tokens = tokenize("The quick brown foxes are running!")
 print(tokens)  # ['quick', 'brown', 'fox', 'runn']
 
-print(simple_stem("running"))  # 'runn'
-print(simple_stem("played"))   # 'play'
-print(simple_stem("quickly"))  # 'quick'
+print(simple_stem("running"))  # runn
+print(simple_stem("played"))   # play
+print(simple_stem("quickly"))  # quick
 ```
 
 ### Building an Inverted Index
