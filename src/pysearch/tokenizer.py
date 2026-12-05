@@ -1,6 +1,6 @@
-"""Tokenize text into searchable words.
+"""Tokenise text into searchable words.
 
-Think of a tokenizer like cutting sentences into word cards. You take a long
+Think of a tokeniser like cutting sentences into word cards. You take a long
 sentence, snip it into individual words, throw away boring words like "the"
 and "is," and keep the interesting ones. Each card can then be filed in the
 index so you can find it later.
@@ -63,7 +63,7 @@ def tokenize(text: str) -> list[str]:
     """Cut a sentence into clean word cards -- lowercased, punctuation gone, boring words tossed.
 
     Args:
-        text: The raw text to tokenize.
+        text: The raw text to tokenise.
 
     Returns:
         A list of stemmed, lowercase tokens with stop words removed.

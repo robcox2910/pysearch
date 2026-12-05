@@ -17,7 +17,7 @@ to write.
 
 Make a new file called `tiny_search.py` and build it up as you go.
 
-## Step 1: Cut the text into word cards
+## Step 1: Cut the Text Into Word Cards
 
 A computer can't search "The T. rex was a huge dinosaur!" as one long
 string very well. So first you chop it into words: lowercase everything,
@@ -52,7 +52,7 @@ The full stop vanished from "T.", "The" and "was" were binned, and
 everything is lowercase, so "Dinosaur" and "dinosaur" will count as the
 same word.
 
-## Step 2: Fill in the notebook
+## Step 2: Fill in the Notebook
 
 You could search by reading every page each time, but that gets slow
 fast. Instead, read every page once, up front, and keep a notebook that
@@ -100,7 +100,7 @@ print(engine.index["lava"])
 "dinosaur" is on the trex page once and the fossils page twice. Looking a
 word up is now a single dictionary lookup, however many pages you have.
 
-## Step 3: Put the best page first
+## Step 3: Put the Best Page First
 
 Finding the pages is half the job. If both trex and fossils mention
 dinosaurs, which should come first? Search engines answer that with
@@ -129,7 +129,7 @@ Add this method to `SearchEngine`:
 0.916. The fossils page mentions it twice, so it scores about 1.833, and
 trex, with one mention, about 0.916.
 
-## Step 4: Search for several words at once
+## Step 4: Search for Several Words at Once
 
 Last, the `search` method itself. Cut the question into word cards the
 same way as the pages, keep only the pages that contain *every* word,
@@ -156,7 +156,7 @@ bones" finds pages with dinosaurs *and* bones. Sorting by `-score` puts
 the highest score first, and ties are broken by name so the order is
 always the same.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a little demo at the bottom. Save it as
 `tiny_search.py` and run `python tiny_search.py`:
@@ -239,7 +239,7 @@ both rare (only on the trex page) and mentioned twice there. "dinosaur
 bones" only finds the fossils page, since it's the only one with both
 words. And "unicorn" finds nothing, without reading a single page.
 
-## Make it better
+## Make It Better
 
 Look closely at the "dinosaur" results: the birds page is missing, even
 though it says "dinosaurs". Your engine thinks "dinosaur" and
