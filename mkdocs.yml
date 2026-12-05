@@ -1,6 +1,6 @@
 site_name: PySearch
 site_url: https://robcox2910.github.io/pysearch/
-site_description: "Build your own search engine in Python: tokenizing, an inverted index, TF-IDF ranking and boolean queries, explained for learners."
+site_description: "Build your own search engine in Python: tokenising, an inverted index, TF-IDF ranking and boolean queries, explained for learners."
 repo_url: https://github.com/robcox2910/pysearch
 repo_name: robcox2910/pysearch
 
