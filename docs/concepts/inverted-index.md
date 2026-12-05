@@ -21,7 +21,7 @@ without opening a single book. That's the magic of an inverted index.
 
 ## How We Build It
 
-1. For each document, tokenize the text into words
+1. For each document, tokenise the text into words
 2. For each word, record which document it came from
 3. Also record how many times it appears (for ranking later)
 
@@ -59,7 +59,7 @@ print(sorted(index.search_or(["cat", "dog"])))  # ['doc1', 'doc2']
 - Words appearing in multiple documents return all of them.
 - Searching for a missing word returns empty.
 
-## Next Up
+## What's Next
 
 We can find documents, but which ones are most relevant?
 Head to [TF-IDF](tfidf.md).

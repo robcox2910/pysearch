@@ -1,3 +1,8 @@
+---
+title: "Property testing a search engine"
+description: "How PySearch uses Hypothesis to check its answers for any library and any question, and to compare the engine with a simple model of itself."
+---
+
 # Property Testing (Every Book, Every Question)
 
 ## The Library Inspector
@@ -361,3 +366,7 @@ the same answer as `dogs OR cats`, whatever is on the shelves? What's
 the strategy? (Look in `tests/strategies.py`.) What's
 the `assert`? Try it in a scratch file and watch it pass. Then break
 `OR` on purpose and watch the inspector find it.
+
+## What's Next
+
+That's the last page. Head back to the [home page](index.md) for the full list, or build the [tutorial](tutorial.md) search engine if you haven't yet.

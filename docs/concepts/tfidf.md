@@ -78,7 +78,7 @@ print(round(compute_idf("volcano", index), 4))   # 1.0986 (in 1 of 3 documents)
 - TF-IDF correctly ranks more relevant documents higher.
 - Common words get low scores.
 
-## Next Up
+## What's Next
 
 We can find and rank results. But how do we understand complex
 queries? Head to [Query Parser](query-parser.md).
