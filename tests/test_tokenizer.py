@@ -1,4 +1,4 @@
-"""Test the tokenizer -- cutting sentences into word cards."""
+"""Test the tokeniser -- cutting sentences into word cards."""
 
 from pysearch.tokenizer import STOP_WORDS, simple_stem, tokenize
 
@@ -56,7 +56,7 @@ class TestTokenize:
         assert "bar" in result
 
     def test_stemming_applied(self) -> None:
-        """Verify tokens are stemmed during tokenization."""
+        """Verify tokens are stemmed during tokenisation."""
         result = tokenize("running played quickly")
         assert "runn" in result  # "running" strips "ing" → "runn"
         assert "play" in result
