@@ -32,16 +32,25 @@ index = InvertedIndex()
 index.add_document("doc1", "The cat sat on the mat")
 index.add_document("doc2", "The dog sat on the log")
 
-index.search("cat")  # ["doc1"]
-index.search("sat")  # ["doc1", "doc2"]
+print(index.search("cat"))  # ['doc1']
+print(index.search("sat"))  # ['doc1', 'doc2']
 ```
 
 ## Boolean Search
 
-You can combine search terms:
+You can combine search terms. This is called boolean search, after
+George Boole, a mathematician who wrote about logic built from yes/no
+answers like AND and OR.
 
 - **AND**: both words must appear → `"cat AND mat"` → [doc1]
 - **OR**: either word can appear → `"cat OR dog"` → [doc1, doc2]
+
+The index has a method for each:
+
+```python
+print(index.search_and(["cat", "mat"]))  # ['doc1']
+print(sorted(index.search_or(["cat", "dog"])))  # ['doc1', 'doc2']
+```
 
 ## What We Test
 

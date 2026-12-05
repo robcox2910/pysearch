@@ -7,7 +7,7 @@ description: "How TF-IDF scores documents so the most relevant result comes firs
 
 ## The Relevance Score
 
-If you search for "dinosaur", you get 100 results. But which one
+If you search for "dinosaur", you might get lots of results. But which one
 should be first? The one that mentions "dinosaur" 50 times, or the
 one that mentions it once?
 
@@ -36,6 +36,12 @@ documents. Common words like "the" get a low score. Rare words like
 "dinosaur" appears in 3/100 documents   → IDF ≈ 3.5 (valuable!)
 ```
 
+The formula PySearch uses is `log(N / df)`. `N` is the number of
+documents, and `df` (document frequency) is how many of them contain the
+word. `log` is the natural logarithm, a maths function that grows
+slowly: `log(1)` is 0, and `log(100 / 3)` is about 3.5. It stops a very
+rare word from getting a huge score.
+
 ### TF × IDF = Relevance
 
 Multiply them: a word that appears often in ONE document but rarely
@@ -47,6 +53,23 @@ in others gets the highest score. That's your most relevant result.
 > engines often "smooth" the formula -- for example `log(N / df) + 1` -- so a
 > lone match still keeps a small positive score. Try wiring that in yourself as
 > an exercise!
+
+## Try It
+
+```python
+from pysearch.index import InvertedIndex
+from pysearch.tfidf import compute_idf, compute_tf
+
+index = InvertedIndex()
+index.add_document("a", "The dinosaur ate the dinosaur food")
+index.add_document("b", "I saw a dinosaur")
+index.add_document("c", "I saw a volcano")
+
+print(compute_tf("dinosaur", "a", index))  # 2.0
+print(compute_tf("dinosaur", "b", index))  # 1.0
+print(round(compute_idf("dinosaur", index), 4))  # 0.4055 (in 2 of 3 documents)
+print(round(compute_idf("volcano", index), 4))   # 1.0986 (in 1 of 3 documents)
+```
 
 ## What We Test
 
